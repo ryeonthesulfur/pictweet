@@ -1,0 +1,34 @@
+<div class="contents row">
+  <p><%= @nickname %>さんの投稿一覧</p>
+  <% @tweets.each do |tweet| %>
+    <%= render partial: "tweets/tweet", locals: { tweet: tweet } %>>
+  <% end %>
+</div>
+
+
+
+
+
+
+
+<%# <div class="contents row">%>
+  <%#<p><%= @nickname >さんの投稿一覧</p>
+  <% @tweets.each do |tweet| >
+    <%# div class="content_post" style="background-image: url(<%= tweet.image >);">
+      <p><%= <%# tweet.text ></p>
+    </div>
+  <% end >
+</div>%>
+
+
+<%#「eachメソッド」がかかっている「@tweets」は「users_controller.rb」ファイルにて、
+#　showメソッド内に変数「user」によって用意された「@tweets」のことである。
+#その「@tweets」からeachメソッドを使って、一つ一つ情報を取り出して、「tweet」の中に入れている。
+#「tweet.text」のtextは、その「@tweets」のカラム「text」の情報を一つ一つ取り出していることを意味している。
+%>
+
+
+
+
+
+

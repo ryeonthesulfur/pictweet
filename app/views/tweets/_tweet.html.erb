@@ -1,0 +1,37 @@
+<div class="content_post" style="background-image: url(<%= tweet.image %>);">
+      <div class="more">
+        <span><%= image_tag 'arrow_top.png' %></span>
+        <ul class="more_list">
+          <li>
+            <%= link_to '詳細', tweet_path(tweet.id) %>
+          </li>
+        <% if user_signed_in? && current_user.id == tweet.user_id %>
+          <li>
+            <%= link_to '編集', edit_tweet_path(tweet.id) %>
+          </li>
+          <li>
+            <%= link_to '削除', tweet_path(tweet.id), data: { turbo_method: :delete } %>
+          </li>
+        <% end %>
+        </ul>
+      </div>
+      <p><%= tweet.text %></p>
+      <span class="name">
+        <a href="/users/<%= tweet.user.id %>">
+          <span>投稿者</span><%= tweet.user.nickname %>
+        </a>
+      </span>
+    </div>
+
+
+
+    <%#「tweets_controller.rb」のindexメソッドが取得してきたデータは、@tweetsに格納されている。
+#その「@tweets」を使って、ビューでツイート一覧を表示する際に、Railsが自動で用意したメソッド「.user」が、
+#データベースに各ツイートのuser_idと一致するユーザー情報を取得しに行く。
+#これをツイートの数だけ繰り返すことになるため、アプリケーションが重くなるというN+1問題が発生する。%>
+
+<%#「N+1問題」について
+# N+1問題とは、データベースからデータを取得する際に、必要以上に多くのクエリが発行される問題のことです。
+# 例えば、ツイート一覧を表示する際に、各ツイートの投稿者情報を取得するために個別にクエリが発行されると、N+1問題が発生します。
+# この問題を解決するためには、ActiveRecordの`includes`メソッドを使用して、関連するデータを事前にまとめて取得することが推奨されます。
+%>
